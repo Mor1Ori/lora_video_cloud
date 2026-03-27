@@ -1,0 +1,7 @@
+{
+  "train_clip_count": 4,
+  "val_clip_count": 1,
+  "overlap_count": 0,
+  "overlap_clip_ids": [],
+  "no_leakage": true
+}

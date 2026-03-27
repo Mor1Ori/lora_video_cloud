@@ -1,0 +1,34 @@
+{
+  "clips_dir": "artifacts/video_gen_baseline_local2",
+  "summary": {
+    "clip_count": 2,
+    "mean_num_frames": 8,
+    "mean_abs_diff_mean": 0.13949635092701232,
+    "mean_abs_diff_median": 0.13949635092701232,
+    "mean_edge_diff_mean": 0.0629828819738967,
+    "mean_edge_diff_median": 0.0629828819738967,
+    "luminance_std_mean": 0.008128130531629826,
+    "luminance_std_median": 0.008128130531629826,
+    "interpretation": {
+      "mean_abs_diff": "Lower usually means smoother frame-to-frame changes.",
+      "mean_edge_diff": "Lower usually means better structural temporal stability.",
+      "luminance_std": "Lower usually means less global brightness flicker."
+    }
+  },
+  "per_clip": [
+    {
+      "clip_id": "clip_0001",
+      "num_frames": 8,
+      "mean_abs_diff": 0.13079133097614562,
+      "mean_edge_diff": 0.05950037443212101,
+      "luminance_std": 0.008469938345345039
+    },
+    {
+      "clip_id": "clip_0002",
+      "num_frames": 8,
+      "mean_abs_diff": 0.14820137087787902,
+      "mean_edge_diff": 0.06646538951567241,
+      "luminance_std": 0.007786322717914612
+    }
+  ]
+}

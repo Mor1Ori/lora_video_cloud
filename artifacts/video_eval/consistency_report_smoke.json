@@ -1,0 +1,27 @@
+{
+  "clips_dir": "data/video_processed/val",
+  "summary": {
+    "clip_count": 1,
+    "mean_num_frames": 20,
+    "mean_abs_diff_mean": 0.27836646531757553,
+    "mean_abs_diff_median": 0.27836646531757553,
+    "mean_edge_diff_mean": 0.04403110770018477,
+    "mean_edge_diff_median": 0.04403110770018477,
+    "luminance_std_mean": 0.1310943058177913,
+    "luminance_std_median": 0.1310943058177913,
+    "interpretation": {
+      "mean_abs_diff": "Lower usually means smoother frame-to-frame changes.",
+      "mean_edge_diff": "Lower usually means better structural temporal stability.",
+      "luminance_std": "Lower usually means less global brightness flicker."
+    }
+  },
+  "per_clip": [
+    {
+      "clip_id": "clip_0001",
+      "num_frames": 20,
+      "mean_abs_diff": 0.27836646531757553,
+      "mean_edge_diff": 0.04403110770018477,
+      "luminance_std": 0.1310943058177913
+    }
+  ]
+}

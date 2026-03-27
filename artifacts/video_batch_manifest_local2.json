@@ -1,0 +1,101 @@
+{
+  "prompt_count": 2,
+  "prompt_file": "data/prompts/video_prompts_local_smoke2.txt",
+  "lora_path": "artifacts/lora_image_ghibli_r8_s400",
+  "baseline_output_dir": "artifacts/video_gen_baseline_local2",
+  "lora_output_dir": "artifacts/video_gen_lora_r8_s400_local2",
+  "generation": {
+    "num_frames": 8,
+    "steps": 12,
+    "guidance_scale": 7.5,
+    "strength": 0.3,
+    "height": 512,
+    "width": 512,
+    "seed_base": 42,
+    "fps": 8
+  },
+  "baseline_records": [
+    {
+      "clip_id": "clip_0001",
+      "prompt": "a cozy riverside town at sunset, hand-drawn animation style, gentle camera movement",
+      "seed": 42,
+      "num_frames": 8,
+      "steps": 12,
+      "guidance_scale": 7.5,
+      "strength": 0.3,
+      "frames": [
+        "artifacts/video_gen_baseline_local2/clip_0001/000000.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000001.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000002.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000003.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000004.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000005.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000006.png",
+        "artifacts/video_gen_baseline_local2/clip_0001/000007.png"
+      ],
+      "gif": "artifacts/video_gen_baseline_local2/clip_0001.gif"
+    },
+    {
+      "clip_id": "clip_0002",
+      "prompt": "a quiet countryside railway crossing in spring, watercolor anime style, drifting camera",
+      "seed": 1042,
+      "num_frames": 8,
+      "steps": 12,
+      "guidance_scale": 7.5,
+      "strength": 0.3,
+      "frames": [
+        "artifacts/video_gen_baseline_local2/clip_0002/000000.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000001.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000002.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000003.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000004.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000005.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000006.png",
+        "artifacts/video_gen_baseline_local2/clip_0002/000007.png"
+      ],
+      "gif": "artifacts/video_gen_baseline_local2/clip_0002.gif"
+    }
+  ],
+  "lora_records": [
+    {
+      "clip_id": "clip_0001",
+      "prompt": "a cozy riverside town at sunset, hand-drawn animation style, gentle camera movement",
+      "seed": 42,
+      "num_frames": 8,
+      "steps": 12,
+      "guidance_scale": 7.5,
+      "strength": 0.3,
+      "frames": [
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000000.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000001.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000002.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000003.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000004.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000005.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000006.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0001/000007.png"
+      ],
+      "gif": "artifacts/video_gen_lora_r8_s400_local2/clip_0001.gif"
+    },
+    {
+      "clip_id": "clip_0002",
+      "prompt": "a quiet countryside railway crossing in spring, watercolor anime style, drifting camera",
+      "seed": 1042,
+      "num_frames": 8,
+      "steps": 12,
+      "guidance_scale": 7.5,
+      "strength": 0.3,
+      "frames": [
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000000.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000001.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000002.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000003.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000004.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000005.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000006.png",
+        "artifacts/video_gen_lora_r8_s400_local2/clip_0002/000007.png"
+      ],
+      "gif": "artifacts/video_gen_lora_r8_s400_local2/clip_0002.gif"
+    }
+  ]
+}

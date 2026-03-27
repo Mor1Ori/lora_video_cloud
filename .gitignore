@@ -1,0 +1,28 @@
+# IDE / Python cache
+.idea/
+.vscode/
+__pycache__/
+*.py[cod]
+
+# Office / temp
+/report.doc
+
+# Data: keep prompt files and metadata, ignore heavy raw/frame assets
+data/raw/
+data/raw_ghibli100/
+data/video_raw/
+data/processed/train/
+data/processed/val/
+data/video_processed/train/
+data/video_processed/val/
+
+# Artifacts: ignore heavy generated outputs and caches
+artifacts/hf_cache/
+artifacts/compare_*/
+artifacts/infer_*/
+artifacts/video_gen_*/
+artifacts/lora_image_ghibli/
+artifacts/lora_image_ghibli_r4_s200/
+artifacts/lora_image_ghibli_r8_s200/
+artifacts/lora_image_ghibli_r16_s200/
+artifacts/lora_image_ghibli_r8_s400/checkpoint-*/

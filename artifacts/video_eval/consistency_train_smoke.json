@@ -1,0 +1,48 @@
+{
+  "clips_dir": "data/video_processed/train",
+  "summary": {
+    "clip_count": 4,
+    "mean_num_frames": 20,
+    "mean_abs_diff_mean": 0.2838259992238722,
+    "mean_abs_diff_median": 0.27941914177254623,
+    "mean_edge_diff_mean": 0.0471962588643165,
+    "mean_edge_diff_median": 0.04676090553402901,
+    "luminance_std_mean": 0.11719541472734996,
+    "luminance_std_median": 0.11903019043440385,
+    "interpretation": {
+      "mean_abs_diff": "Lower usually means smoother frame-to-frame changes.",
+      "mean_edge_diff": "Lower usually means better structural temporal stability.",
+      "luminance_std": "Lower usually means less global brightness flicker."
+    }
+  },
+  "per_clip": [
+    {
+      "clip_id": "clip_0002",
+      "num_frames": 20,
+      "mean_abs_diff": 0.2692770746193434,
+      "mean_edge_diff": 0.043494031029312236,
+      "luminance_std": 0.10076123128113658
+    },
+    {
+      "clip_id": "clip_0003",
+      "num_frames": 20,
+      "mean_abs_diff": 0.2663108447664662,
+      "mean_edge_diff": 0.04395451612378422,
+      "luminance_std": 0.11960569298409256
+    },
+    {
+      "clip_id": "clip_0004",
+      "num_frames": 20,
+      "mean_abs_diff": 0.31015486858393015,
+      "mean_edge_diff": 0.049567294944273796,
+      "luminance_std": 0.12996004675945555
+    },
+    {
+      "clip_id": "clip_0005",
+      "num_frames": 20,
+      "mean_abs_diff": 0.2895612089257491,
+      "mean_edge_diff": 0.05176919335989576,
+      "luminance_std": 0.11845468788471517
+    }
+  ]
+}

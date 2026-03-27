@@ -1,0 +1,55 @@
+{
+  "clips_dir": "artifacts/video_gen_lora_r8_s400_batch",
+  "summary": {
+    "clip_count": 5,
+    "mean_num_frames": 12,
+    "mean_abs_diff_mean": 0.12985831438140436,
+    "mean_abs_diff_median": 0.13000525669618088,
+    "mean_edge_diff_mean": 0.060860569300976664,
+    "mean_edge_diff_median": 0.06159492107954892,
+    "luminance_std_mean": 0.018716047805856874,
+    "luminance_std_median": 0.01838596336696759,
+    "interpretation": {
+      "mean_abs_diff": "Lower usually means smoother frame-to-frame changes.",
+      "mean_edge_diff": "Lower usually means better structural temporal stability.",
+      "luminance_std": "Lower usually means less global brightness flicker."
+    }
+  },
+  "per_clip": [
+    {
+      "clip_id": "clip_0001",
+      "num_frames": 12,
+      "mean_abs_diff": 0.11667193404652855,
+      "mean_edge_diff": 0.055768551474267784,
+      "luminance_std": 0.018009939353786256
+    },
+    {
+      "clip_id": "clip_0002",
+      "num_frames": 12,
+      "mean_abs_diff": 0.14488406005230817,
+      "mean_edge_diff": 0.0700827230784026,
+      "luminance_std": 0.0260097699665757
+    },
+    {
+      "clip_id": "clip_0003",
+      "num_frames": 12,
+      "mean_abs_diff": 0.13000525669618088,
+      "mean_edge_diff": 0.06159492107954892,
+      "luminance_std": 0.004911803432008402
+    },
+    {
+      "clip_id": "clip_0004",
+      "num_frames": 12,
+      "mean_abs_diff": 0.10847700082442978,
+      "mean_edge_diff": 0.04540975120934573,
+      "luminance_std": 0.026262762909946422
+    },
+    {
+      "clip_id": "clip_0005",
+      "num_frames": 12,
+      "mean_abs_diff": 0.14925332028757443,
+      "mean_edge_diff": 0.07144689966331828,
+      "luminance_std": 0.01838596336696759
+    }
+  ]
+}

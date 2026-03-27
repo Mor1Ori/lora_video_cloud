@@ -1,0 +1,10 @@
+{
+  "scanned_clips": 5,
+  "valid_clips": 5,
+  "invalid_clips": 0,
+  "train_clips": 4,
+  "val_clips": 1,
+  "frames_exported": 100,
+  "captions_found": 5,
+  "captions_missing": 0
+}
