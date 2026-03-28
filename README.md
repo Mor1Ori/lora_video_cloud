@@ -3,6 +3,11 @@
 基于 Stable Diffusion v1.5 的小样本图像/视频风格化验证项目。  
 当前目标是先完成本地可复现实验闭环，再迁移到云平台高性能显卡进行更长训练和视频阶段扩展。
 
+现在仓库同时支持两种使用方式：
+
+- 旧方式：逐个脚本手动执行，适合本地验证和单次排错
+- 新方式：`scripts/run_cloud_experiment.py` + JSON 配置，适合 4090 云端完整实验
+
 ## 1. 项目功能
 
 - 数据预处理：扫描、清洗、裁剪缩放、训练/验证划分、导出元数据
@@ -18,6 +23,7 @@
 .
 |- scripts/
 |  |- preprocess.py
+|  |- run_cloud_experiment.py
 |  |- train_smoke_test.py
 |  |- train_lora_image.py
 |  |- infer_lora_image.py
@@ -33,6 +39,25 @@
 |- reports/
 `- docs/
 ```
+
+## 2.1 云端推荐工作流
+
+如果你已经切换到 4090 云平台、准备换更高质量数据集并重新训练 LoRA，推荐直接使用：
+
+```bash
+python scripts/run_cloud_experiment.py --config configs/cloud_4090_ghibli_hq.json
+```
+
+说明：
+
+- 该入口会统一执行预处理、训练、推理、图像对比、视频批量生成和视频评测
+- 每次实验自动归档到 `artifacts/runs/<run_name>/`
+- 更适合管理“新数据集版本 -> 新 LoRA 权重 -> 新视频结果”的完整链路
+
+更多细节见：
+
+- `docs/cloud_4090_runbook.md`
+- `configs/cloud_4090_ghibli_hq.json`
 
 ## 3. 环境准备（本地/云通用）
 
@@ -144,6 +169,12 @@ python scripts/train_lora_image.py --train-data-dir data/processed --metadata-fi
 ```bash
 export HF_HUB_OFFLINE=1
 export TRANSFORMERS_OFFLINE=1
+```
+
+如果你已经不再做“小样本低分辨率本地验证”，而是准备在 4090 上直接跑高质量数据集，建议改用统一入口：
+
+```bash
+python scripts/run_cloud_experiment.py --config configs/cloud_4090_ghibli_hq.json
 ```
 
 ## 8. 常见问题

@@ -1,0 +1,9 @@
+{
+  "scanned": 810,
+  "valid": 810,
+  "invalid": 0,
+  "train": 729,
+  "val": 81,
+  "captions_found": 810,
+  "captions_missing": 0
+}

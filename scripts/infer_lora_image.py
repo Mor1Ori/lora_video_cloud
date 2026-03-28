@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 from pathlib import Path
 
@@ -25,6 +26,11 @@ def parse_args() -> argparse.Namespace:
         default="runwayml/stable-diffusion-v1-5",
     )
     parser.add_argument("--lora-path", type=Path, required=True)
+    parser.add_argument(
+        "--weight-name",
+        type=str,
+        default="pytorch_lora_weights.safetensors",
+    )
     parser.add_argument("--output-dir", type=Path, default=Path("artifacts/infer_lora"))
     parser.add_argument("--cache-dir", type=Path, default=Path("artifacts/hf_cache"))
     parser.add_argument("--prompt", type=str, required=True)
@@ -60,7 +66,7 @@ def main() -> None:
         requires_safety_checker=False,
         cache_dir=args.cache_dir,
     )
-    pipe.load_lora_weights(args.lora_path)
+    pipe.load_lora_weights(args.lora_path, weight_name=args.weight_name)
     pipe = pipe.to(device)
     pipe.set_progress_bar_config(disable=False)
 
@@ -80,6 +86,23 @@ def main() -> None:
         out_path = args.output_dir / f"sample_{i:02d}.png"
         img.save(out_path)
         print(f"saved: {out_path}")
+
+    manifest = {
+        "pretrained_model_name_or_path": args.pretrained_model_name_or_path,
+        "lora_path": str(args.lora_path).replace("\\", "/"),
+        "weight_name": args.weight_name,
+        "prompt": args.prompt,
+        "negative_prompt": args.negative_prompt,
+        "num_images": args.num_images,
+        "steps": args.steps,
+        "guidance_scale": args.guidance_scale,
+        "height": args.height,
+        "width": args.width,
+        "seed": args.seed,
+    }
+    with open(args.output_dir / "infer_manifest.json", "w", encoding="utf-8") as f:
+        json.dump(manifest, f, ensure_ascii=False, indent=2)
+    print(f"manifest saved: {args.output_dir / 'infer_manifest.json'}")
 
 
 if __name__ == "__main__":
