@@ -31,6 +31,9 @@ def list_frames(clip_dir: Path) -> list[Path]:
         for p in clip_dir.iterdir()
         if p.is_file() and p.suffix.lower() in IMAGE_SUFFIXES
     ]
+    numbered_frames = [p for p in frames if p.stem.isdigit()]
+    if numbered_frames:
+        return sorted(numbered_frames)
     return sorted(frames)
 
 

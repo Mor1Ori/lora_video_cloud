@@ -13,6 +13,10 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 
+FONT_REGULAR_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf")
+FONT_BOLD_PATH = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Render comparison grids, diff heatmaps, and metric charts."
@@ -81,6 +85,13 @@ def resize_for_display(arr: np.ndarray, width: int) -> np.ndarray:
     return np.asarray(image.resize((width, height), Image.Resampling.BICUBIC))
 
 
+def load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    font_path = FONT_BOLD_PATH if bold else FONT_REGULAR_PATH
+    if font_path.exists():
+        return ImageFont.truetype(str(font_path), size=size)
+    return ImageFont.load_default()
+
+
 def save_triptych(
     output_path: Path,
     idx: int,
@@ -90,22 +101,31 @@ def save_triptych(
     diff: np.ndarray,
     metrics: dict[str, float],
 ) -> None:
-    font = ImageFont.load_default()
+    title_font = load_font(22, bold=True)
+    prompt_font = load_font(16)
+    label_font = load_font(17, bold=True)
+    footer_font = load_font(15)
     pane_width = 384
     pane_height = 384
     margin = 24
     gap = 18
-    header_h = 96
-    footer_h = 72
+    header_h = 126
+    footer_h = 82
     total_w = margin * 2 + pane_width * 3 + gap * 2
     total_h = margin * 2 + header_h + pane_height + footer_h
 
     canvas = Image.new("RGB", (total_w, total_h), (248, 246, 242))
     draw = ImageDraw.Draw(canvas)
     title = f"Prompt {idx:02d}"
-    prompt_text = wrap_prompt(prompt, width=48)
-    draw.text((margin, margin), title, fill=(20, 20, 20), font=font)
-    draw.multiline_text((margin, margin + 20), prompt_text, fill=(50, 50, 50), font=font, spacing=4)
+    prompt_text = wrap_prompt(prompt, width=78)
+    draw.text((margin, margin), title, fill=(20, 20, 20), font=title_font)
+    draw.multiline_text(
+        (margin, margin + 34),
+        prompt_text,
+        fill=(50, 50, 50),
+        font=prompt_font,
+        spacing=5,
+    )
 
     labels = ["Baseline", "LoRA", "Abs Diff"]
     panes = [base, lora, diff]
@@ -115,7 +135,7 @@ def save_triptych(
         pane_img = Image.fromarray((np.clip(pane, 0, 1) * 255).astype(np.uint8))
         pane_img = pane_img.resize((pane_width, pane_height), Image.Resampling.BICUBIC)
         canvas.paste(pane_img, (x0, y0))
-        draw.text((x0, y0 - 18), label, fill=(20, 20, 20), font=font)
+        draw.text((x0, y0 - 26), label, fill=(20, 20, 20), font=label_font)
 
     footer = (
         f"Mean abs diff: {metrics['mean_abs_pixel_diff']:.4f} | "
@@ -123,7 +143,7 @@ def save_triptych(
         f"Contrast Δ: {metrics['contrast']:+.4f} | "
         f"Saturation Δ: {metrics['saturation']:+.4f}"
     )
-    draw.text((margin, total_h - margin - 18), footer, fill=(30, 30, 30), font=font)
+    draw.text((margin, total_h - margin - 24), footer, fill=(30, 30, 30), font=footer_font)
     output_path.parent.mkdir(parents=True, exist_ok=True)
     canvas.save(output_path)
 

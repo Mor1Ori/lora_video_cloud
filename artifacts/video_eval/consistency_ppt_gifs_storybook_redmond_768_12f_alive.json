@@ -1,0 +1,48 @@
+{
+  "clips_dir": "artifacts/ppt_gifs_storybook_redmond_768_12f_alive",
+  "summary": {
+    "clip_count": 4,
+    "mean_num_frames": 12,
+    "mean_abs_diff_mean": 0.04481947616758672,
+    "mean_abs_diff_median": 0.04247088662602685,
+    "mean_edge_diff_mean": 0.028934400190006603,
+    "mean_edge_diff_median": 0.028881613165140152,
+    "luminance_std_mean": 0.004458097537893476,
+    "luminance_std_median": 0.004507586673975226,
+    "interpretation": {
+      "mean_abs_diff": "Lower usually means smoother frame-to-frame changes.",
+      "mean_edge_diff": "Lower usually means better structural temporal stability.",
+      "luminance_std": "Lower usually means less global brightness flicker."
+    }
+  },
+  "per_clip": [
+    {
+      "clip_id": "ppt_0001",
+      "num_frames": 12,
+      "mean_abs_diff": 0.03924351727420634,
+      "mean_edge_diff": 0.03144611384380947,
+      "luminance_std": 0.00680396592695066
+    },
+    {
+      "clip_id": "ppt_0002",
+      "num_frames": 12,
+      "mean_abs_diff": 0.03788845749063925,
+      "mean_edge_diff": 0.026528260585936634,
+      "luminance_std": 0.0023328329377377693
+    },
+    {
+      "clip_id": "ppt_0003",
+      "num_frames": 12,
+      "mean_abs_diff": 0.05644767392765392,
+      "mean_edge_diff": 0.02919399585913528,
+      "luminance_std": 0.002013250876672792
+    },
+    {
+      "clip_id": "ppt_0004",
+      "num_frames": 12,
+      "mean_abs_diff": 0.04569825597784736,
+      "mean_edge_diff": 0.028569230471145023,
+      "luminance_std": 0.006682340410212683
+    }
+  ]
+}

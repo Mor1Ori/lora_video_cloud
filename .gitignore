@@ -3,6 +3,7 @@
 .vscode/
 __pycache__/
 *.py[cod]
+.ipynb_checkpoints/
 
 # Office / temp
 /report.doc
@@ -33,3 +34,9 @@ artifacts/lora_image_ghibli_r4_s200/
 artifacts/lora_image_ghibli_r8_s200/
 artifacts/lora_image_ghibli_r16_s200/
 artifacts/lora_image_ghibli_r8_s400/checkpoint-*/
+artifacts/ppt_gifs_768_12f/
+artifacts/ppt_gifs_768_12f_alive/
+artifacts/ppt_gifs_counterfeit_v3_768_12f_alive/
+artifacts/ppt_gifs_storybook_redmond_768_12f_alive/
+
+Thesis/

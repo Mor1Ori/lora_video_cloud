@@ -1,0 +1,79 @@
+{
+  "experiment": {
+    "name": "ghibli_hq_counterfeit_v3_r16_768",
+    "artifacts_root": "artifacts/runs"
+  },
+  "image_data": {
+    "enabled": true,
+    "input_dir": "data/raw/ghibli_hq_v1",
+    "output_dir": "data/processed/ghibli_hq_v1_768",
+    "size": 768,
+    "val_ratio": 0.1,
+    "seed": 42,
+    "caption_ext": ".txt",
+    "copy_only": false
+  },
+  "train": {
+    "pretrained_model_name_or_path": "danbrown/Counterfeit-v3-0",
+    "cache_dir": "artifacts/hf_cache",
+    "resolution": 768,
+    "train_batch_size": 1,
+    "gradient_accumulation_steps": 2,
+    "num_train_epochs": 6,
+    "max_train_steps": 1200,
+    "save_steps": 200,
+    "learning_rate": 0.0001,
+    "adam_beta1": 0.9,
+    "adam_beta2": 0.999,
+    "adam_weight_decay": 0.01,
+    "adam_epsilon": 1e-08,
+    "max_grad_norm": 1.0,
+    "dataloader_num_workers": 4,
+    "seed": 42,
+    "rank": 16,
+    "mixed_precision": "fp16",
+    "allow_tf32": true,
+    "caption_dropout": 0.0
+  },
+  "infer": {
+    "enabled": true,
+    "pretrained_model_name_or_path": "danbrown/Counterfeit-v3-0",
+    "prompt": "a peaceful European-style seaside town at golden hour, whimsical hand-drawn animated film look, richly painted background, cinematic composition",
+    "negative_prompt": "worst quality, low quality, blurry, distorted, watermark, text, photorealistic, 3d, realistic face, bad anatomy, extra limbs",
+    "num_images": 4,
+    "steps": 28,
+    "guidance_scale": 7.0,
+    "height": 768,
+    "width": 768,
+    "seed": 42,
+    "weight_name": "pytorch_lora_weights.safetensors"
+  },
+  "compare": {
+    "enabled": true,
+    "pretrained_model_name_or_path": "danbrown/Counterfeit-v3-0",
+    "prompt_file": "data/prompts/video_prompts_ghibli_hq.txt",
+    "negative_prompt": "worst quality, low quality, blurry, distorted, watermark, text, photorealistic, 3d, realistic face, bad anatomy, extra limbs",
+    "steps": 26,
+    "guidance_scale": 7.0,
+    "height": 768,
+    "width": 768,
+    "seed": 42,
+    "weight_name": "pytorch_lora_weights.safetensors"
+  },
+  "video_batch": {
+    "enabled": true,
+    "pretrained_model_name_or_path": "danbrown/Counterfeit-v3-0",
+    "prompt_file": "data/prompts/video_prompts_ghibli_hq.txt",
+    "negative_prompt": "worst quality, low quality, blurry, distorted, watermark, text, photorealistic, 3d, realistic face, bad anatomy, extra limbs",
+    "weight_name": "pytorch_lora_weights.safetensors",
+    "num_frames": 12,
+    "steps": 16,
+    "guidance_scale": 7.0,
+    "strength": 0.24,
+    "height": 768,
+    "width": 768,
+    "seed": 42,
+    "fps": 8,
+    "min_eval_frames": 8
+  }
+}
